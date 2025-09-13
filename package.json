@@ -1,0 +1,19 @@
+{
+  "name": "luzerne-realty",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev:emulators": "firebase emulators:start --import=./emulator-data --export-on-exit",
+    "dev:web": "npm run dev --prefix web",
+    "dev": "npm-run-all --parallel --continue-on-error dev:emulators dev:web",
+    "clear-emulator-ports": "bash -c 'for p in 4000 9099 8080 9000 5001 5000 8085 9199; do fuser -k ${p}/tcp 2>/dev/null && echo \"Killed port $p\"; done'"
+  },
+  "dependencies": {
+    "npm-run-all": "^4.1.5"
+  }
+}
